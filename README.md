@@ -2,7 +2,9 @@
 
 Type something and get it back in bold, italic, script, gothic, outline and monospace. You can paste it in places that don't let you change the font, like a bio or a username.
 
-![Typing a name and getting it back in seven styles](images/demo.gif)
+[![Typing a name and getting it back in seven styles](images/demo.gif)](https://giogioanni.github.io/fancy-text-gen/)
+
+**[Try it in your browser](https://giogioanni.github.io/fancy-text-gen/)**
 
 ## How it works
 
