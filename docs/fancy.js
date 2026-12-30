@@ -26,3 +26,5 @@ function fancyLetter(letter, style) {
 }
 
 const fancyText = (text, style) => [...text].map(c => fancyLetter(c, style)).join('');
+
+const plainText = text => text.normalize('NFKC');

@@ -1,7 +1,7 @@
 const input = document.getElementById('text');
 const list = document.getElementById('styles');
 
-const rows = Object.keys(STYLES).map(style => {
+const rows = [...Object.keys(STYLES), 'Back to plain'].map(style => {
   const row = document.createElement('button');
   row.innerHTML = '<span class="name"></span><span class="fancy"></span><span class="copy">Copy</span>';
   const [name, fancy, copy] = row.children;
@@ -23,11 +23,11 @@ const rows = Object.keys(STYLES).map(style => {
 });
 
 function update() {
-  const text = input.value || input.placeholder;
+  const text = plainText(input.value || input.placeholder);
   list.style.setProperty('--size', Math.max(0.5, Math.min(1, 24 / text.length)));
   for (const { style, row, fancy } of rows) {
-    fancy.textContent = fancyText(text, style);
-    row.setAttribute('aria-label', `Copy ${text} in ${style.toLowerCase()}`);
+    fancy.textContent = STYLES[style] ? fancyText(text, style) : text;
+    row.setAttribute('aria-label', `${style}: copy ${text}`);
   }
 }
 

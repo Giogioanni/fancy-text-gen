@@ -35,7 +35,7 @@ input {
   background: none;
   color: inherit;
   caret-color: #ff5a3c;
-  font: 800 clamp(34px, 5.4vw, 72px)/1.25 Bricolage, sans-serif;
+  font: 800 clamp(34px, 5.4vw, 72px)/1.25 Bricolage, Fancy, sans-serif;
   letter-spacing: -.02em;
 }
 input::placeholder { color: #85838f; opacity: 1; }
@@ -44,9 +44,9 @@ main { flex: 1; display: flex; flex-direction: column; }
 
 main button {
   flex: 1 0 auto;
-  min-height: 66px;
+  min-height: 58px;
   display: grid;
-  grid-template-columns: 120px 1fr auto;
+  grid-template-columns: 124px 1fr auto;
   align-items: center;
   gap: 20px;
   padding: 6px 4vw;
@@ -62,11 +62,12 @@ main button:nth-child(4) { background: #ffb3d1; color: #17161c; }
 main button:nth-child(5) { background: #17161c; color: #fff; }
 main button:nth-child(6) { background: #8fd0ff; color: #17161c; }
 main button:nth-child(7) { background: #2b45e0; color: #fff; }
+main button:nth-child(8) { background: #e9e8ef; color: #17161c; }
 
 .fancy {
   min-width: 0;
   overflow-wrap: anywhere;
-  font: calc(clamp(27px, 3.7vw, 50px) * var(--size, 1))/1.25 Fancy, sans-serif;
+  font: calc(clamp(27px, 3.4vw, 48px) * var(--size, 1))/1.25 Fancy, sans-serif;
   transition: transform .15s;
 }
 main button:hover .fancy { transform: translateX(10px); }
@@ -78,5 +79,11 @@ main button:focus-visible { outline: 4px solid currentColor; outline-offset: -8p
   header p { grid-row: 3; margin-top: 4px; }
   main button { grid-template-columns: 1fr auto; gap: 0 14px; padding-block: 10px; }
   .fancy { grid-row: 2; grid-column: 1 / -1; }
+}
+@media (min-width: 701px) and (max-height: 720px) {
+  header { padding: 12px 4vw 8px; }
+  input { font-size: 48px; }
+  main button { min-height: 50px; padding-block: 2px; }
+  .fancy { font-size: calc(36px * var(--size, 1)); }
 }
 @media (prefers-reduced-motion: reduce) { .fancy { transition: none; } }
