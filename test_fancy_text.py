@@ -1,17 +1,15 @@
 import string
-import unicodedata
 import unittest
 
-from fancy_text import STYLES, fancy_text
+from fancy_text import STYLES, fancy_text, plain_text
 
 
 class TestFancyText(unittest.TestCase):
-    def test_every_letter_and_number(self):
-        # NFKC turns fancy letters back into plain ones
+    def test_every_letter_and_number_turns_back(self):
         text = string.ascii_letters + string.digits
         for style in STYLES:
             with self.subTest(style=style):
-                self.assertEqual(unicodedata.normalize("NFKC", fancy_text(text, style)), text)
+                self.assertEqual(plain_text(fancy_text(text, style)), text)
 
     def test_every_letter_changes(self):
         for style in STYLES:

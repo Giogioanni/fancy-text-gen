@@ -1,4 +1,5 @@
 import sys
+import unicodedata
 
 # The first fancy A, a and 0 of each style. The rest follow in order.
 STYLES = {
@@ -33,7 +34,14 @@ def fancy_text(text, style="bold"):
     return "".join(fancy_letter(letter, style) for letter in text)
 
 
+def plain_text(text):
+    # Unicode keeps track of which plain letter each fancy one came from
+    return unicodedata.normalize("NFKC", text)
+
+
 if __name__ == "__main__":
     text = " ".join(sys.argv[1:]) or input("Type something: ")
+    text = plain_text(text)
     for style in STYLES:
         print(f"{style:12} {fancy_text(text, style)}")
+    print(f"{'plain':12} {text}")
