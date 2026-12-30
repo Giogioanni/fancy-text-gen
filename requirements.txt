@@ -1,0 +1,5 @@
+# Only needed for spam_test.ipynb
+jupyter
+matplotlib
+pandas
+scikit-learn
