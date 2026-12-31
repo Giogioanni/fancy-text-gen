@@ -6,11 +6,7 @@ Type something and get it back in bold, italic, script, gothic, outline and mono
 
 **[Try it in your browser](https://giogioanni.github.io/fancy-text-gen/)**
 
-## How it works
-
-These aren't fonts. Unicode has extra copies of the alphabet in different styles, and each one is in order. So if I know where the fancy A is, I can count from there to get any other letter.
-
-A few letters aren't where they should be. The spot for the italic h is empty because Unicode already had one (ℎ) somewhere else. My first version didn't know that, so words like "the" came out broken. Now those letters are looked up separately, and the tests check every letter and number in every style.
+These aren't fonts. Unicode has extra copies of the alphabet in different styles, and each one is in order. So if I know where the fancy A is, I can count from there to get any other letter. A few letters are stored somewhere else, like the italic h, so those get looked up separately.
 
 ## Can it get past a spam filter?
 
@@ -22,9 +18,9 @@ The styles that got 17% don't have their own numbers, so phone numbers and prize
 
 This was a small filter I trained myself, so it doesn't mean this works on Gmail. The full test is in [spam_test.ipynb](spam_test.ipynb).
 
-## Run it
+## Using it
 
-Needs Python 3. Nothing to install.
+You only need Python 3.
 
 ```bash
 git clone https://github.com/Giogioanni/fancy-text-gen.git
@@ -42,20 +38,8 @@ print(fancy)
 print(plain_text(fancy))
 ```
 
-Run the tests with `python -m unittest`. The notebook needs a few packages: `pip install -r requirements.txt`.
+Run the tests with `python -m unittest`. The notebook needs `pip install -r requirements.txt` first.
 
-## Limits
-
-- Accented letters and emojis stay the same, there's no fancy version of them.
-- Only bold, outline and monospace have their own numbers.
-- It can't undo look-alike letters from other alphabets, like the Russian "а".
-- Screen readers can have trouble with this kind of text, so don't use it for anything important.
-
-## Files
-
-- `fancy_text.py` - the program
-- `test_fancy_text.py` - the tests
-- `spam_test.ipynb` - the spam filter test
-- `docs/` - the web page
+Accented letters and emojis stay the same because there's no fancy version of them. Screen readers can have trouble with this kind of text, so don't use it for anything important.
 
 The messages are from the [SMS Spam Collection](https://doi.org/10.24432/C5CC84) by Tiago Almeida and José Hidalgo (CC BY 4.0).
